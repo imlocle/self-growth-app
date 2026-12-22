@@ -59,47 +59,18 @@ import { useHabitListController } from "@features/habits/controllers/useHabitLis
 
 Available aliases: `@auth/*`, `@core/*`, `@domain/*`, `@features/*`, `@navigation/*`, `@scope/*`, `@screens/*`, `@ui/*`
 
-## Getting Started
+## Local development
 
-### Prerequisites
+Use Node.js 22 or newer, npm, and Make. Expo CLI comes from the locked project dependencies. For a native launch, use an iOS Simulator on macOS, an Android emulator, or a compatible device.
 
-- Node.js 22.x or higher
-- npm
-- Expo CLI
-- iOS Simulator (Mac) or Android Emulator
-
-### Installation
-
-```bash
-git clone <repository-url>
-cd self-growth-client
-npm install
+```sh
+make install
+make run
 ```
 
-### Development
+Use `make ios` or `make android` to launch Expo for a simulator or emulator. The app reads its API base URL from [the environment configuration](src/core/config/env.ts) and currently points to a hosted development backend. Jest uses mocked API calls.
 
-```bash
-npm start              # Start Expo dev server
-npm run ios            # iOS Simulator
-npm run android        # Android Emulator
-npx expo start -c      # Clear cache and start
-```
-
-### Testing
-
-```bash
-npm test               # Run all tests (single run)
-npm run test:watch     # Watch mode
-npm run test:coverage  # Coverage report
-```
-
-60 tests across 7 suites covering services, auth, scope, and theme.
-
-### Type Checking
-
-```bash
-npx tsc --noEmit
-```
+Run `make test` and `make typecheck` individually, or run `make -k check` to collect both results even if one fails. See [known bugs](docs/bugs.md#local-check-baseline) for existing failures and the [testing guide](docs/testing-guide.md) for coverage, watch mode, and focused runs.
 
 ## Architecture
 
@@ -124,7 +95,7 @@ Screen → Controller → Service → Repository → API Client → Backend
 
 ### Scoping
 
-All data is scoped by household and subject: `/households/{hid}/subjects/{sid}/todos`
+Todo requests use the active household and subject in paths such as `/households/{hid}/subjects/{sid}/todos`. Authentication and profile requests use their own routes.
 
 ### Navigation Flow
 
@@ -150,14 +121,4 @@ import { AppButton, Card, Badge } from "@ui/components";
 
 ## Documentation
 
-- [Architecture Overview](docs/architecture-overview.md)
-- [Domain Models](docs/domain-model-and-entities.md)
-- [Service & Repository Reference](docs/service-and-repository-reference.md)
-- [Coding Patterns](docs/coding-patterns.md)
-- [Design System](docs/design-system.md)
-- [Testing Guide](docs/testing-guide.md)
-- [Change Log](docs/change-log.md)
-- [Suggestions & Improvements](docs/suggestions-improvements.md)
-- [Known Bugs](docs/bugs.md)
-- [Frontend Project Context](docs/fe-project-context.md) (for backend team)
-- [Frontend Source of Truth](docs/fe-source-of-truth.md) (API contract)
+Start with the [documentation index](docs/README.md), [architecture overview](docs/architecture-overview.md), and [AGENTS.md](AGENTS.md).

@@ -1,17 +1,17 @@
-<!-- Last Updated: February 19, 2026 -->
-
 # Testing Guide
 
 ## Current Setup
 
-Tests use **Jest** (~29.7.0) with **ts-jest** in a Node environment. The project has 60 tests across 7 suites, all passing.
+Tests use **Jest** (~29.7.0) with **ts-jest** in a Node environment. See [known bugs](bugs.md#local-check-baseline) for the latest recorded local check results.
 
 ### Running Tests
 
 ```bash
-npm test               # Run all tests (single run)
-npm run test:watch     # Watch mode
-npm run test:coverage  # With coverage report
+make test
+make test JEST_ARGS="--runInBand src/__tests__/scope"
+make test-watch
+make test-coverage
+make typecheck
 ```
 
 ### Configuration
@@ -19,7 +19,7 @@ npm run test:coverage  # With coverage report
 **jest.config.js** uses:
 
 - `testEnvironment: "node"` (avoids Expo runtime issues with import.meta)
-- `ts-jest` for TypeScript transformation (diagnostics disabled for speed)
+- `ts-jest` transforms TypeScript with diagnostics disabled. Run `make typecheck` separately to check types.
 - Path alias mapping matching `tsconfig.json` (`@auth/*`, `@core/*`, etc.)
 - Setup file: `src/__tests__/setup.ts`
 
@@ -125,11 +125,11 @@ The setup file mocks:
 1. Create test file in `src/__tests__/{category}/`
 2. Mock external dependencies (repositories, API client)
 3. Test business logic, validation, and edge cases
-4. Run `npm test` to verify
+4. Run `make test` to verify
 
 ## Coverage
 
-Run `npm run test:coverage` to generate a report in `coverage/`. The `coverage/` directory is gitignored.
+Run `make test-coverage` to generate a report in `coverage/`. The `coverage/` directory is gitignored.
 
 ## Future Testing
 

@@ -136,7 +136,7 @@ ToDoScreen → useToDoListController() → todoService.list() → todoRepository
 
 ### Scope-Aware API Calls
 
-All data endpoints are scoped: `/households/{hid}/subjects/{sid}/todos`
+Todo requests are scoped to the active household and subject, for example `/households/{hid}/subjects/{sid}/todos`. Auth and profile requests use separate unscoped paths.
 
 ```typescript
 const { activeHouseholdId, activeSubjectId } = useAppScope();
@@ -184,6 +184,8 @@ todoService.list(activeHouseholdId, activeSubjectId);
 4. No analytics/error tracking
 
 ## Related Docs
+
+- [Documentation Index](README.md)
 
 - [Domain Models](./domain-model-and-entities.md)
 - [Service & Repository Reference](./service-and-repository-reference.md)

@@ -17,6 +17,7 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.pem
 
 # Metro
 .metro-health-check*
@@ -26,11 +27,14 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# OS metadata
 .DS_Store
-*.pem
+._*
+Thumbs.db
+Desktop.ini
 
 # local env files
+.env
 .env*.local
 
 # typescript

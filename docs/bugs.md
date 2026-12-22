@@ -1,6 +1,11 @@
-<!-- Last Updated: February 19, 2026 -->
-
 # Known Bugs
+
+## Local check baseline
+
+- Jest passed 59 of 60 tests. The failing profile service test expects an empty object when calling `getOrCreate()` without arguments. The current service expects a profile payload.
+- TypeScript reports errors in habit, todo, and profile test fixtures, the React Query import in `useHouseholdSubjectController.ts`, and the route types and parameters in `SubjectSetupScreen.tsx`.
+
+Re-run `make test` and `make typecheck` to check the baseline.
 
 ## Backend
 
@@ -52,7 +57,7 @@
 
 ---
 
-No other known bugs at this time. If you find one, add it here with:
+When recording a bug, include the following.
 
 - Description of the issue
 - Steps to reproduce
